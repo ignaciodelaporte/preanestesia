@@ -1,0 +1,258 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);font-size:14px;color:var(--color-text-primary);background:transparent}
+.topbar{position:sticky;top:0;z-index:100;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo-icon{width:28px;height:28px;background:#185FA5;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#E6F1FB;font-size:11px;font-weight:500;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:500}
+.logo-sub{font-size:11px;color:var(--color-text-secondary)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-size:11px;padding:3px 8px;border-radius:20px;border:0.5px solid var(--color-border-secondary);color:var(--color-text-secondary)}
+.badge.danger{border-color:#A32D2D;color:#A32D2D;background:#FCEBEB}
+.badge.warn{border-color:#854F0B;color:#854F0B;background:#FAEEDA}
+.badge.ok{border-color:#3B6D11;color:#3B6D11;background:#EAF3DE}
+.tabs{display:flex;gap:0;border-bottom:0.5px solid var(--color-border-tertiary);padding:0 16px;background:var(--color-background-primary)}
+.tab{padding:8px 14px;font-size:12px;font-weight:500;cursor:pointer;border-bottom:2px solid transparent;color:var(--color-text-secondary);transition:color .15s}
+.tab.active{border-bottom-color:#185FA5;color:var(--color-text-primary)}
+.content{padding:12px 16px 32px}
+.section{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:10px;overflow:hidden}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--color-background-secondary);cursor:pointer;user-select:none}
+.sec-title{font-size:13px;font-weight:500;display:flex;align-items:center;gap:8px}
+.sec-icon{font-size:14px}
+.sec-body{padding:12px 14px;background:var(--color-background-primary)}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.field input[type=text],.field input[type=number],.field input[type=date],.field select,.field textarea{width:100%;font-size:13px;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.field textarea{min-height:60px;resize:vertical}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;margin-top:4px}
+.cb-label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;padding:2px 0}
+.cb-box{width:16px;height:16px;border:0.5px solid var(--color-border-secondary);border-radius:4px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--color-background-primary)}
+.cb-box.checked{background:#185FA5;border-color:#185FA5;color:#E6F1FB}
+.field-unit{color:var(--color-text-tertiary);font-size:10px}
+.btn-primary{width:100%;padding:10px;background:#185FA5;color:#E6F1FB;border:none;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;margin-top:8px}
+.btn-outline{width:100%;padding:10px;background:transparent;color:var(--color-text-secondary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:13px;cursor:pointer;margin-top:8px}
+.summary-header{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px;margin-bottom:12px}
+.summary-name{font-size:16px;font-weight:500}
+.summary-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.kpi-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.kpi{flex:1;min-width:80px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);padding:8px 10px;text-align:center}
+.kpi-val{font-size:20px;font-weight:500}
+.kpi-lbl{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.asa-reasons{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.tag{font-size:10px;padding:2px 8px;border-radius:12px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary)}
+.section-label{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 6px}
+.alert-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:var(--border-radius-md);margin-bottom:6px;border:0.5px solid}
+.alert-item.alto{border-color:#F7C1C1;background:#FCEBEB}
+.alert-item.medio{border-color:#FAC775;background:#FAEEDA}
+.alert-tipo{font-size:10px;font-weight:500;padding:1px 6px;border-radius:10px;flex-shrink:0;margin-top:1px}
+.alert-item.alto .alert-tipo{background:#F7C1C1;color:#791F1F}
+.alert-item.medio .alert-tipo{background:#FAC775;color:#633806}
+.alert-msg{font-size:12px;color:var(--color-text-primary)}
+.plan-block{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:8px;overflow:hidden}
+.plan-cat{font-size:10px;font-weight:500;color:#185FA5;text-transform:uppercase;letter-spacing:.05em;padding:6px 10px;background:var(--color-background-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+.plan-items{padding:8px 10px}
+.plan-item{font-size:12px;color:var(--color-text-primary);padding:3px 0;display:flex;gap:6px}
+.plan-item::before{content:"›";color:var(--color-text-tertiary);flex-shrink:0}
+.print-btn{display:flex;justify-content:flex-end;margin-bottom:10px}
+.print-btn button{font-size:12px;padding:6px 12px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-secondary);cursor:pointer}
+</style>
+
+<div id="app"></div>
+
+<script>
+const SECTIONS=[{id:"datos",label:"Datos del paciente",icon:"👤",fields:[{id:"nombre",label:"Nombre y Apellido",type:"text"},{id:"edad",label:"Edad",type:"number",unit:"años"},{id:"sexo",label:"Sexo",type:"select",options:["Masculino","Femenino","Otro"]},{id:"peso",label:"Peso",type:"number",unit:"kg"},{id:"talla",label:"Talla",type:"number",unit:"cm"},{id:"cirugia",label:"Cirugía programada",type:"text"},{id:"cirujano",label:"Cirujano",type:"text"},{id:"fecha",label:"Fecha de cirugía",type:"date"}]},{id:"antecedentes",label:"Antecedentes patológicos",icon:"📋",fields:[{id:"hta",label:"HTA",type:"cb"},{id:"dm2",label:"DBT tipo 2",type:"cb"},{id:"sahos",label:"SAHOS / SAOS",type:"cb"},{id:"cpap",label:"Usa CPAP/BiPAP",type:"cb",dep:"sahos"},{id:"cardiopatia",label:"Cardiopatía",type:"cb"},{id:"cardiopatia_det",label:"Detalle cardiopatía",type:"text",dep:"cardiopatia"},{id:"hipo",label:"Hipotiroidismo",type:"cb"},{id:"erge",label:"ERGE / Reflujo",type:"cb"},{id:"acalasia",label:"Acalasia / Patología esofágica",type:"cb"},{id:"asma",label:"Asma / EPOC",type:"cb"},{id:"hepatica",label:"Enfermedad hepática",type:"cb"},{id:"renal",label:"Enfermedad renal",type:"cb"},{id:"trombo",label:"TEP / TVP previo",type:"cb"},{id:"otros_antec",label:"Otros",type:"text"}]},{id:"farmaco",label:"Farmacología",icon:"💊",fields:[{id:"medicacion",label:"Medicación habitual",type:"textarea"},{id:"anticoag",label:"Anticoagulantes / antiagregantes",type:"cb"},{id:"anticoag_det",label:"¿Cuál? Última dosis",type:"text",dep:"anticoag"},{id:"insulina",label:"Insulina",type:"cb"},{id:"aines",label:"AINEs crónicos",type:"cb"},{id:"alergias",label:"Alergias / reacciones adversas",type:"textarea"}]},{id:"va",label:"Vía aérea",icon:"🫁",fields:[{id:"apertura",label:"Apertura oral",type:"select",options:[">3 cm","2-3 cm","<2 cm"]},{id:"mallampati",label:"Mallampati",type:"select",options:["I","II","III","IV"]},{id:"dtm",label:"Dist. tiromentoniana",type:"select",options:[">6.5 cm","6-6.5 cm","<6 cm"]},{id:"cuello",label:"Movilidad cervical",type:"select",options:["Normal","Limitada"]},{id:"circ_cuello",label:"Circunferencia de cuello",type:"number",unit:"cm"},{id:"barba",label:"Barba / cicatrices faciales",type:"cb"},{id:"edentulo",label:"Edéntulo / prótesis",type:"cb"},{id:"va_dif_prev",label:"VA difícil previa documentada",type:"cb"},{id:"va_dif_det",label:"Detalle VA difícil",type:"text",dep:"va_dif_prev"}]},{id:"cardio",label:"Evaluación cardiorrespiratoria",icon:"❤️",fields:[{id:"mets",label:"Capacidad funcional",type:"select",options:["≥4 METs (sube escalera, camina rápido)","1-4 METs (actividad ligera)","<1 MET (reposo o cama)"]},{id:"disnea",label:"Disnea",type:"select",options:["No","Esfuerzo moderado","Mínimos esfuerzos","Reposo"]},{id:"angor",label:"Angor / dolor precordial",type:"cb"},{id:"sincope",label:"Síncope / presíncope",type:"cb"},{id:"ortopnea",label:"Ortopnea / DPN",type:"cb"},{id:"ta",label:"TA",type:"text",placeholder:"ej: 130/80"},{id:"fc",label:"FC",type:"number",unit:"lpm"},{id:"spo2",label:"SpO₂ basal",type:"number",unit:"%"},{id:"ecg",label:"ECG preoperatorio",type:"select",options:["Normal","Alterado","No realizado"]},{id:"ecg_det",label:"Detalle ECG",type:"text",dep:"ecg"},{id:"eco",label:"Ecocardiograma",type:"select",options:["Normal","Alterado","No realizado"]}]},{id:"lab",label:"Laboratorio",icon:"🔬",fields:[{id:"hb",label:"Hemoglobina",type:"number",unit:"g/dL"},{id:"plaquetas",label:"Plaquetas",type:"number",unit:"×10³/μL"},{id:"rni",label:"RIN",type:"number"},{id:"glucemia",label:"Glucemia",type:"number",unit:"mg/dL"},{id:"hba1c",label:"HbA1c",type:"number",unit:"%"},{id:"creatinina",label:"Creatinina",type:"number",unit:"mg/dL"},{id:"k",label:"Potasio",type:"number",unit:"mEq/L"},{id:"na",label:"Sodio",type:"number",unit:"mEq/L"},{id:"alt",label:"TGP/ALT",type:"number",unit:"U/L"},{id:"albumina",label:"Albúmina",type:"number",unit:"g/dL"}]},{id:"anest_prev",label:"Antecedentes anestésicos",icon:"💉",fields:[{id:"anest_previa",label:"Anestesia previa",type:"cb"},{id:"anest_compl",label:"Complicación anestésica previa",type:"cb"},{id:"anest_compl_det",label:"Detalle complicación",type:"textarea",dep:"anest_compl"},{id:"hm",label:"Historia familiar de hipertermia maligna",type:"cb"},{id:"nvpo",label:"NVPO previos",type:"cb"},{id:"cinetosis",label:"Cinetosis",type:"cb"},{id:"tabaco",label:"Tabaquismo",type:"select",options:["No","Ex-fumador","Activo"]},{id:"alcohol",label:"Alcohol / drogas",type:"cb"}]},{id:"indicaciones",label:"Indicaciones preoperatorias",icon:"📝",fields:[{id:"ayuno_sol",label:"Ayuno sólidos",type:"select",options:["6 hs","8 hs","12 hs (indicación especial)"]},{id:"ayuno_liq",label:"Ayuno líquidos claros",type:"select",options:["2 hs","4 hs"]},{id:"metformina_susp",label:"Suspender metformina",type:"cb"},{id:"metformina_cuando",label:"¿Con cuánta anticipación?",type:"select",options:["24 hs antes","48 hs antes"],dep:"metformina_susp"},{id:"anticoag_susp",label:"Suspender anticoagulante",type:"cb"},{id:"med_cont",label:"Medicación a continuar el día de cirugía",type:"textarea"},{id:"premedic",label:"Premedicación indicada",type:"textarea"}]}];
+
+let DATA={};
+let openSecs={};SECTIONS.forEach(s=>openSecs[s.id]=true);
+let tab="form";
+
+function imc(){const p=parseFloat(DATA.peso),t=parseFloat(DATA.talla);if(!p||!t)return null;return(p/Math.pow(t/100,2)).toFixed(1)}
+
+function calcASA(){
+  const b=parseFloat(imc());let score=1;let reasons=[];
+  if(b>=40){score=Math.max(score,3);reasons.push("IMC ≥40")}
+  else if(b>=30){score=Math.max(score,2);reasons.push("IMC 30-39")}
+  if(DATA.dm2&&(parseFloat(DATA.hba1c)>9||parseFloat(DATA.glucemia)>300)){score=Math.max(score,3);reasons.push("DBT descompensada")}
+  else if(DATA.dm2){score=Math.max(score,2);reasons.push("DBT tipo 2")}
+  if(DATA.hta){score=Math.max(score,2);reasons.push("HTA")}
+  if(DATA.cardiopatia){score=Math.max(score,3);reasons.push("Cardiopatía")}
+  if(DATA.sahos){score=Math.max(score,3);reasons.push("SAHOS")}
+  if(DATA.trombo){score=Math.max(score,3);reasons.push("TEP/TVP previo")}
+  if(DATA.renal){score=Math.max(score,3);reasons.push("Enf. renal")}
+  if(DATA.hepatica){score=Math.max(score,3);reasons.push("Enf. hepática")}
+  if(DATA.mets==="<1 MET (reposo o cama)"){score=Math.max(score,4);reasons.push("<1 MET")}
+  if(DATA.ortopnea||DATA.sincope){score=Math.max(score,4);reasons.push("Síntomas CV severos")}
+  return{score,reasons}
+}
+
+function calcAlertas(){
+  const alerts=[];const b=parseFloat(imc());
+  if(DATA.mallampati==="III"||DATA.mallampati==="IV")alerts.push({tipo:"VA",nivel:"alto",msg:"Mallampati "+DATA.mallampati+" — planificar VA difícil"});
+  if(DATA.va_dif_prev)alerts.push({tipo:"VA",nivel:"alto",msg:"VA difícil documentada previa"});
+  if(DATA.dtm==="<6 cm")alerts.push({tipo:"VA",nivel:"alto",msg:"DTM <6 cm — laringoscopia difícil probable"});
+  if(b>=50)alerts.push({tipo:"VA",nivel:"alto",msg:"Obesidad extrema (IMC≥50) — videolaringoscopia de entrada"});
+  if(parseFloat(DATA.circ_cuello)>=40)alerts.push({tipo:"VA",nivel:"medio",msg:"Circunferencia cuello ≥40 cm — riesgo SAHOS/VA difícil"});
+  if(DATA.acalasia||DATA.erge)alerts.push({tipo:"VA",nivel:"alto",msg:"ERGE/Acalasia — ISR obligatoria"});
+  if(DATA.mets==="<1 MET (reposo o cama)")alerts.push({tipo:"CV",nivel:"alto",msg:"Capacidad funcional <1 MET — alto riesgo perioperatorio"});
+  if(DATA.angor)alerts.push({tipo:"CV",nivel:"alto",msg:"Angor activo — evaluar diferir cirugía"});
+  if(DATA.ortopnea)alerts.push({tipo:"CV",nivel:"alto",msg:"Ortopnea/DPN — posible IC descompensada"});
+  if(parseFloat(DATA.fc)>100)alerts.push({tipo:"CV",nivel:"medio",msg:"Taquicardia basal FC "+DATA.fc+" lpm"});
+  if(parseFloat(DATA.spo2)<92)alerts.push({tipo:"CV",nivel:"alto",msg:"SpO₂ basal <92% — evaluar y optimizar"});
+  if(parseFloat(DATA.hb)<8)alerts.push({tipo:"Heme",nivel:"alto",msg:"Hb "+DATA.hb+" g/dL — anemia severa, evaluar diferir"});
+  else if(parseFloat(DATA.hb)<10)alerts.push({tipo:"Heme",nivel:"medio",msg:"Hb "+DATA.hb+" g/dL — anemia moderada"});
+  if(parseFloat(DATA.plaquetas)<100)alerts.push({tipo:"Heme",nivel:"alto",msg:"Plaquetas <100K — riesgo hemorrágico"});
+  if(parseFloat(DATA.rni)>1.5)alerts.push({tipo:"Heme",nivel:"medio",msg:"RIN "+DATA.rni+" — evaluar causa"});
+  if(DATA.anticoag)alerts.push({tipo:"Heme",nivel:"alto",msg:"Anticoagulante activo — verificar última dosis y puente"});
+  if(parseFloat(DATA.glucemia)>200)alerts.push({tipo:"Meta",nivel:"alto",msg:"Glucemia "+DATA.glucemia+" mg/dL — optimizar preop"});
+  if(parseFloat(DATA.hba1c)>9)alerts.push({tipo:"Meta",nivel:"alto",msg:"HbA1c "+DATA.hba1c+"% — mal control crónico"});
+  if(parseFloat(DATA.k)<3.5)alerts.push({tipo:"Meta",nivel:"medio",msg:"K⁺ "+DATA.k+" mEq/L — hipopotasemia"});
+  if(parseFloat(DATA.k)>5.5)alerts.push({tipo:"Meta",nivel:"alto",msg:"K⁺ "+DATA.k+" mEq/L — hiperpotasemia"});
+  if(parseFloat(DATA.creatinina)>1.5)alerts.push({tipo:"Meta",nivel:"medio",msg:"Creatinina "+DATA.creatinina+" mg/dL — función renal comprometida"});
+  const apfel=[DATA.sexo==="Femenino",DATA.nvpo||DATA.cinetosis,DATA.tabaco==="No",true].filter(Boolean).length;
+  if(apfel>=3)alerts.push({tipo:"NVPO",nivel:"medio",msg:"Score Apfel "+apfel+"/4 — profilaxis multimodal obligatoria"});
+  if(DATA.hm)alerts.push({tipo:"HM",nivel:"alto",msg:"Historia familiar de hipertermia maligna — evitar halogenados y succinilcolina"});
+  return alerts;
+}
+
+function calcPlan(){
+  const b=parseFloat(imc());const p=parseFloat(DATA.peso);const t=parseFloat(DATA.talla);
+  const plan=[];
+  const tecnica=["TIVA con TCI (propofol + remifentanilo)","BIS objetivo 40-60","Monitoreo TOF continuo (TOF-Watch)"];
+  plan.push({cat:"Técnica anestésica",items:tecnica});
+  const ind=["Preoxigenación en rampa (HELP position)","Posición semisentado 30°"];
+  if(DATA.erge||DATA.acalasia)ind.push("ISR obligatoria — rocuronio 1.2 mg/kg peso real");
+  else ind.push("Inducción estándar — rocuronio 0.6 mg/kg peso ideal");
+  if(b>=40||DATA.mallampati==="III"||DATA.mallampati==="IV"||DATA.va_dif_prev){ind.push("Videolaringoscopia de primera línea");ind.push("Disponibilidad: supraglótico de rescate + equipo cricotiroidotomía")}
+  plan.push({cat:"Inducción / vía aérea",items:ind});
+  plan.push({cat:"Mantenimiento",items:["Propofol TCI — modelo Marsh con peso ideal o ajustado","Remifentanilo TCI — modelo Minto","Ventilación protectora: VT 6-8 mL/kg PBW, PEEP 8-10 cmH₂O","FiO₂ mínima efectiva — evitar hiperoxia","Maniobras de reclutamiento si caída de SpO₂","Monitoreo capnografía continua"]});
+  const rev=["Sugammadex 200 mg — verificar TOF T4/T1 ≥0.9","Extubación en posición semisentado"];
+  if(DATA.sahos)rev.push("SAHOS: vigilar 30 min mínimo antes de pasar a PACU");
+  rev.push(DATA.nvpo?"NVPO: ondansetrón + dexametasona + droperidol (Apfel ≥3)":"NVPO: ondansetrón + dexametasona profilácticos");
+  plan.push({cat:"Reversión / egreso de quirófano",items:rev});
+  plan.push({cat:"Analgesia multimodal",items:["Ketamina 0.3 mg/kg peso ideal IV en inducción","Ketorolac 30 mg IV (si no hay contraindicación renal)","Paracetamol 1g IV intraoperatorio","Dexmedetomidina 0.4-0.8 mcg/kg/h — reducir opioides / SAHOS","Bloqueo TAP o cuadrado lumbar según acceso quirúrgico"]});
+  if(p&&t){
+    const diff=t-152.4;
+    const pib=DATA.sexo==="Femenino"?(45.5+0.91*diff).toFixed(1):(50+0.91*diff).toFixed(1);
+    const pajus=(parseFloat(pib)+0.4*(p-parseFloat(pib))).toFixed(1);
+    plan.push({cat:"Dosis de referencia",items:[
+      "Peso ideal (Devine): "+pib+" kg",
+      "Peso ajustado: "+pajus+" kg",
+      "Propofol inducción 1.5 mg/kg PIB → "+(pib*1.5).toFixed(0)+" mg",
+      "Rocuronio 0.6 mg/kg PIB → "+(pib*0.6).toFixed(0)+" mg",
+      "Rocuronio ISR 1.2 mg/kg real → "+(p*1.2).toFixed(0)+" mg",
+      "Succinilcolina 1.5 mg/kg real → "+(p*1.5).toFixed(0)+" mg",
+      "Sugammadex dosis estándar → 200 mg"
+    ]});
+  }
+  return plan;
+}
+
+function setVal(id,val){DATA[id]=val;render()}
+function toggleSec(id){openSecs[id]=!openSecs[id];render()}
+function setTab(t){tab=t;render()}
+
+function renderField(f){
+  if(f.dep&&!DATA[f.dep])return"";
+  const v=DATA[f.id]||"";
+  if(f.type==="cb"){
+    return`<div class="cb-label" onclick="setVal('${f.id}',${!DATA[f.id]})">
+      <div class="cb-box${DATA[f.id]?" checked":""}">${DATA[f.id]?"✓":""}</div>
+      <span>${f.label}</span>
+    </div>`
+  }
+  if(f.type==="select"){
+    return`<div class="field"><label>${f.label}</label>
+    <select onchange="setVal('${f.id}',this.value)">
+      <option value="">— seleccionar —</option>
+      ${f.options.map(o=>`<option value="${o}"${v===o?" selected":""}>${o}</option>`).join("")}
+    </select></div>`
+  }
+  if(f.type==="textarea"){
+    return`<div class="field"><label>${f.label}</label>
+    <textarea oninput="setVal('${f.id}',this.value)">${v}</textarea></div>`
+  }
+  return`<div class="field"><label>${f.label}${f.unit?` <span class="field-unit">(${f.unit})</span>`:""}</label>
+  <input type="${f.type==="number"?"number":f.type==="date"?"date":"text"}" value="${v}" placeholder="${f.placeholder||""}" oninput="setVal('${f.id}',${f.type==="number"?"parseFloat(this.value)":"this.value"})"/></div>`
+}
+
+function render(){
+  const imcVal=imc();
+  const asa=calcASA();
+  const alertas=calcAlertas();
+  const altoCount=alertas.filter(a=>a.nivel==="alto").length;
+  const asaColor=asa.score>=4?"danger":asa.score===3?"warn":"ok";
+  const imcColor=imcVal>=40?"danger":imcVal>=30?"warn":"ok";
+
+  let html=`
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">Rx</div>
+      <div><div class="logo-text">PreAnest</div><div class="logo-sub">Evaluación preanestésica · Bariátrica</div></div>
+    </div>
+    <div class="badges">
+      ${imcVal?`<span class="badge ${imcColor}">IMC ${imcVal}</span>`:""}
+      ${asa.score>1?`<span class="badge ${asaColor}">ASA ${asa.score}</span>`:""}
+      ${altoCount>0?`<span class="badge danger">⚠ ${altoCount} alerta${altoCount>1?"s":""}</span>`:""}
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab${tab==="form"?" active":""}" onclick="setTab('form')">Formulario</div>
+    <div class="tab${tab==="res"?" active":""}" onclick="setTab('res')">Resumen & plan</div>
+  </div>
+  <div class="content">`;
+
+  if(tab==="form"){
+    SECTIONS.forEach(s=>{
+      const cbFields=s.fields.filter(f=>f.type==="cb"&&(!f.dep||DATA[f.dep]));
+      const otherFields=s.fields.filter(f=>f.type!=="cb");
+      html+=`<div class="section">
+        <div class="sec-head" onclick="toggleSec('${s.id}')">
+          <div class="sec-title"><span class="sec-icon">${s.icon}</span>${s.label}</div>
+          <span style="font-size:10px;color:var(--color-text-tertiary)">${openSecs[s.id]?"▲":"▼"}</span>
+        </div>`;
+      if(openSecs[s.id]){
+        html+=`<div class="sec-body">`;
+        otherFields.forEach(f=>html+=renderField(f));
+        if(cbFields.length>0){html+=`<div class="cb-grid">`;cbFields.forEach(f=>html+=renderField(f));html+=`</div>`}
+        html+=`</div>`;
+      }
+      html+=`</div>`;
+    });
+    html+=`<button class="btn-primary" onclick="setTab('res')">Ver resumen y plan anestésico →</button>`;
+  } else {
+    const asa2=calcASA();const alertas2=calcAlertas();const plan=calcPlan();
+    html+=`<div class="print-btn"><button onclick="window.print()">Imprimir / PDF</button></div>`;
+    html+=`<div class="summary-header">
+      <div class="summary-name">${DATA.nombre||"Paciente sin nombre"}</div>
+      <div class="summary-sub">
+        ${DATA.edad?DATA.edad+" años":""}${DATA.sexo?" · "+DATA.sexo:""}${DATA.cirugia?" · "+DATA.cirugia:""}
+        ${DATA.cirujano?"<br>Cirujano: "+DATA.cirujano:""}${DATA.fecha?"<br>Fecha: "+DATA.fecha:""}
+      </div>
+      <div class="kpi-row">
+        ${imc()?`<div class="kpi"><div class="kpi-val" style="color:${parseFloat(imc())>=40?"#A32D2D":parseFloat(imc())>=30?"#854F0B":"#3B6D11"}">${imc()}</div><div class="kpi-lbl">IMC kg/m²</div></div>`:""}
+        <div class="kpi"><div class="kpi-val" style="color:${asa2.score>=4?"#A32D2D":asa2.score===3?"#854F0B":"#3B6D11"}">ASA ${asa2.score}</div><div class="kpi-lbl">Clasificación</div></div>
+        <div class="kpi"><div class="kpi-val" style="color:${alertas2.filter(a=>a.nivel==="alto").length>0?"#A32D2D":"#3B6D11"}">${alertas2.filter(a=>a.nivel==="alto").length}</div><div class="kpi-lbl">Alertas rojas</div></div>
+      </div>
+      ${asa2.reasons.length?`<div class="asa-reasons">${asa2.reasons.map(r=>`<span class="tag">${r}</span>`).join("")}</div>`:""}
+    </div>`;
+
+    if(alertas2.length>0){
+      html+=`<div class="section-label">Alertas y banderas rojas</div>`;
+      alertas2.forEach(a=>{html+=`<div class="alert-item ${a.nivel}"><span class="alert-tipo">${a.tipo}</span><span class="alert-msg">${a.msg}</span></div>`});
+    }
+
+    html+=`<div class="section-label">Plan anestésico sugerido</div>`;
+    plan.forEach(p=>{
+      html+=`<div class="plan-block"><div class="plan-cat">${p.cat}</div><div class="plan-items">${p.items.map(i=>`<div class="plan-item">${i}</div>`).join("")}</div></div>`;
+    });
+
+    html+=`<button class="btn-outline" onclick="setTab('form')">← Volver al formulario</button>`;
+  }
+
+  html+=`</div>`;
+  document.getElementById("app").innerHTML=html;
+}
+
+render();
+</script>
